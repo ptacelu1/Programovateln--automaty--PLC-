@@ -179,31 +179,31 @@ Jste v roli projektanta automatizačních systémů. Zákazník požaduje navrhn
 
 | Pozice | Typ modulu / komponenta                     | Přesné typové označení Teco           | Objednací číslo (Part No.) | Pokryté vstupy a výstupy (DI / DO / AI / PWM / relé) |
 | :----- | :------------------------------------------ | :------------------------------------ | :------------------------- | :--------------------------------------------------- |
-| **1**  | Spínaný napájecí zdroj 24 V DC na DIN lištu | `...` *(např. PS2-60/27)*             | `...`                      | Napájení centrály a senzorů 24 V DC                  |
-| **2**  | Centrální jednotka (CPU)                    | `...` *(např. CP-2007 nebo CP-2005)*  | `...`                      | `...`                                                |
-| **3**  | Rozšiřující modul 1 (sběrnice TCL2)         | `...` *(např. IB-1301)*               | `...`                      | `...`                                                |
-| **4**  | Rozšiřující modul 2 (sběrnice TCL2)         | `...` *(např. OS-1401)*               | `...`                      | `...`                                                |
-| **5**  | Případný další submodul / zakončení         | `...` *(např. zakončovací člen TCL2)* | `...`                      | `...`                                                |
+| **1**  | Spínaný napájecí zdroj 24 V DC na DIN lištu | `PS2-60/27` *(např. PS2-60/27)*             | `TXN 070 40`                      | Napájení centrály a senzorů 24 V DC                  |
+| **2**  | Centrální jednotka (CPU)                    | `CP-2007 (např. CP-2007.11NDNN)` *(např. CP-2007 nebo CP-2005)*  | `TXN 120 07.11NDNN`                      | `Využito: 7× AI (5× 4–20 mA, 2× Pt100/Pt1000 na AI/DI), 5× DI 24 V DC (na zbylých AI/DI), 3× DO relé (230 V AC / 3 A) (kapacita CP-2007: 12× AI/DI, 2× AO/AI, 1× DI 230 V, reléové výstupy)`                                                |
+| **3**  | Rozšiřující modul 1 (sběrnice TCL2)         | `IB-1301 (modul 12× DI 24 V DC, GO)` *(např. IB-1301)*               | `TXN 113 01`                      | `12× DI 24 V DC (galvanicky oddělené, vstupy DI0–DI3 i čítačové)`                                                |
+| **4**  | Rozšiřující modul 2 (sběrnice TCL2)         | `OS-1401 (modul 12× DO 24 V DC polovodičový, GO)` *(např. OS-1401)*               | `TXN 114 01`                      | `6× DO 24 V DC (včetně 4× rychlých výstupů pro PWM / dávkovací ventily a 2× DO pro signalizaci)`                                                |
+| **5**  | Případný další submodul / zakončení         | `KB-0290` *(např. zakončovací člen TCL2)* | `TXN 102 90`                      | `Impedanční zakončení komunikační linky TCL2 na konci sběrnice`                                                |
 
 2. **Vyhodnocení I/O bilance a projektové rezervy:**
    - Doplňte počty a vypočítejte výslednou rezervu pro budoucí rozšíření linky:
 
 | Typ signálu | Požadavek linky | Celková kapacita navržené sestavy Teco | Rezerva (počet volných svorek) | Výsledná rezerva v % |
 | :--- | :--- | :--- | :--- | :--- |
-| **Digitální vstupy (DI)** | 23 | `...` | `...` | `... %` |
-| **Analogové vstupy (AI: 4–20mA, PT)**| 7 | `...` | `...` | `... %` |
-| **Tranzistorové výstupy (DO tranzistor + PWM)** | 6 (4 PWM + 2 DO)| `...` | `...` | `... %` |
-| **Reléové výstupy (DO relé 230 V)**| 3 | `...` | `...` | `... %` |
+| **Digitální vstupy (DI)** | 23 | `29 (5 na CP-2007 + 2× 12 na IB-1301)` | `6` | `20,7 %` |
+| **Analogové vstupy (AI: 4–20mA, PT)**| 7 | `12 (univerzální vstupy AI/DI na CP-2007)` | `5` | `41,7 %` |
+| **Tranzistorové výstupy (DO tranzistor + PWM)** | 6 (4 PWM + 2 DO)| `12 (na modulu OS-1401, z toho 4× do 2 A a 8× do 0,5 A)` | `6` | `50,0 %` |
+| **Reléové výstupy (DO relé 230 V)**| 3 | `10 (na CP-2007, galv. oddělené)` | `7` | `70,0 %` |
 
 3. **Proudová bilance a dimenzování napájecího zdroje 24 V DC:**
    - Vypočtěte proudovou spotřebu sestavy na hladině 24 V DC:
-     - Vlastní příkon CPU a rozšiřujících modulů (dle datasheetů Teco): `...` W / 24 V = `...` A
-     - Odběr napájených snímačů DI (23 snímačů × cca 10 mA): `...` A
-     - Odběr zátěží na tranzistorových výstupech se soudobostí $k_s = 0{,}7$: `...` A
-     - **Celkový špičkový proud:** `...` A
+     - Vlastní příkon CPU a rozšiřujících modulů (dle datasheetů Teco): `14,5` W / 24 V = `0,604` A
+     - Odběr napájených snímačů DI (23 snímačů × cca 10 mA): `0,23` A
+     - Odběr zátěží na tranzistorových výstupech se soudobostí $k_s = 0{,}7$: `0,7` A
+     - **Celkový špičkový proud:** `2,51` A
      - Jaký napájecí zdroj 24 V DC z nabídky Teco / Mean Well zvolíte (včetně doporučené rezervy 25 %)?
-       - *Zvolený zdroj a jmenovitý proud:* `...`
-    - Navrhněte alternativu tohoto zdroje od jiného výrobce: `...`
+       - *Zvolený zdroj a jmenovitý proud:* `Mean Well HDR-150-24 (24 V DC, 6,25 A, 150 W) nebo Mean Well MDR-100-24 (24 V DC, 4,2 A, 100 W)`
+    - Navrhněte alternativu tohoto zdroje od jiného výrobce: `Siemens SITOP PSU100C 24V/5A (24 V DC, 5,0 A, 120 W) nebo Phoenix Contact QUINT / TRIO POWER 24V/5A (24 V DC, 5,0 A).`
 
 > **Kritéria hodnocení úlohy 3 (bodování na známky):**
 > - :bangbang: **Správnost technického výběru a kompatibilita systému Teco (40 %):** Všechny zvolené moduly existují v portfoliu Teco a.s., jsou vzájemně kompatibilní (sběrnice TCL2/CIB) a plně pokrývají zadané signály včetně specifických požadavků (odporové měření PT100/Pt1000, 4–20 mA a rychlé výstupy PWM).
@@ -254,36 +254,41 @@ Jste v roli servisního inženýra na lince řízené automatem **Tecomat Foxtro
 | Signalizační prvek na PLC | Stav (barva / svit)     | Provozní význam (co stav znamená pro servisního technika)   |
 | :------------------------ | :---------------------- | :---------------------------------------------------------- |
 | **RUN**                   | Zelená, trvale svítí    | Uživatelský program v PLC běží v normálním cyklickém režimu |
-| **HALT / STOP**           | Žlutá / oranžová, svítí | `...`                                                       |
-| **ERR / FAULT**           | Červená, bliká          | `...`                                                       |
-| **ERR / FAULT**           | Červená, trvale svítí   | `...`                                                       |
-| **ETH (Link/Act)**        | Zelená/žlutá, bliká     | `...`                                                       |
+| **HALT / STOP**           | Žlutá / oranžová, svítí | `PLC je v rezimu zastavení.`                                                       |
+| **ERR / FAULT**           | Červená, bliká          | `Signalizuje varování nebo diagnostickou událost/poruchu (např. ztrátu komunikace s periferií/sběrnicí, problém s konfigurací nebo baterií), kterou je třeba dohledat v diagnostickém protokolu Mosaic / na displeji`                                                       |
+| **ERR / FAULT**           | Červená, trvale svítí   | `Závažná chyba / porucha centrální jednotky nebo běhu programu; jednotka často přechází do chybového/bezpečného stavu a vyžaduje okamžitou diagnostiku příčiny`                                                       |
+| **ETH (Link/Act)**        | Zelená/žlutá, bliká     | `Fyzické ethernetové spojení (Link) je navázáno a na lince probíhá síťový provoz / přenos dat (Activity)`                                                       |
 
 2. **Troubleshooting v elektrickém zapojení pomocí digitálního multimetru:**
    - Upevněte na DIN lištu PLC a podle parametrů (viz technický list) vyberte vhodný zdroj napájení.
    - Zapojte napájení PLC (než zapojíte 230 V AC zapojení proměřte).
    - Popište přesný a bezpečný metodický postup (kam připojíte měřicí hroty, jaký rozsah a veličinu na multimetru nastavíte; alespoň některé varianty bezpečně nasimulovat na PLC a zdroji, nejspíš budete potřebovat navázat komunikaci s programovacím prostředím, založit program a HW konfiguraci, abyste mohli ovládat výstupy a číst vstupy):
      - **A. Detekce tvrdého zkratu mezi svorkami +24 V DC a 0 V (GND) před zapnutím jističe:**
-       - *Postup:* `...` *(pozor: zařízení musí být zcela bez napětí, měření impedance/kontinuity)*
+       - *Postup:* `Přepněte multimetr na měření odporu (Ohm) nebo kontinuity (pípák). Černý hrot připojte do zdířky COM a červený do zdířky V/Ω. Před zapnutím 24 V DC zdroje/jističe přiložte hroty na svorky 0 V (GND) a +24 V DC (nejprve na výstup zdroje, poté na napájecí svorky PLC a rozvodů).
+Verification: Multimetr nehlásí průchozí zkrat (pípák nezní a naměřený odpor odpovídá běžné zátěži obvodu, nikoliv hodnotám blízkým 0 Ω).` *(pozor: zařízení musí být zcela bez napětí, měření impedance/kontinuity)*
      - **B. Ověření spečených kontaktů výstupního relé DO při vypnutém napájení řízení:**
-       - *Postup:* `...`
+       - *Postup:* `Odpojte napájení řídicího systému i spínaného obvodu (např. okruhu čerpadla/stykače), aby do multimetru nešlo žádné cizí napětí. Nastavte multimetr na měření kontinuity / odporu. Přiložte měřicí hroty na svorky příslušného reléového výstupu (COM a NO) v klidovém stavu (když relé nemá být sepnuté).
+Verification: Při rozepnutém relé ukazuje multimetr rozpojený obvod (nekonečný odpor / OL, bez akustického signálu kontinuity); při zkušebním sepnutí (za bezpečných podmínek) odpor klesne na nízkou hodnotu (blízko 0 Ω).`
      - **C. Diagnostika napájecího zdroje a napájení PLC (ověření správného napětí 24 V DC):**
-	   - *Postup:* `...` *(zařízení pod napětím, měření stejnosměrného napětí – hroty na svorkách zdroje / PLC napájení +24 V a 0 V, vhodný rozsah DC napětí, kontrola ripple/stability)*
+	   - *Postup:* `Zapněte napájení a nastavte multimetr na stejnosměrné napětí (V DC, vhodný rozsah např. 200 V DC nebo auto-range). Černý hrot zapojte do COM a přiložte na 0 V (GND), červený hrot do V a přiložte na +24 V DC na svorkách zdroje i na napájecích svorkách centrální jednotky Foxtrot. Pro kontrolu stability/zvlnění (ripple) lze krátce přepnout na měření střídavé složky (V AC na nízkém rozsahu) nebo sledovat stabilitu DC hodnoty.
+Verification: Naměřené stejnosměrné napětí je stabilní kolem 24 V DC (obvykle v toleranci dané výrobcem zdroje a PLC, např. cca 23–25 V DC) bez výrazných propadů při zátěži.` *(zařízení pod napětím, měření stejnosměrného napětí – hroty na svorkách zdroje / PLC napájení +24 V a 0 V, vhodný rozsah DC napětí, kontrola ripple/stability)*
 	- **D. Diagnostika vstupů a výstupů PLC (ověření napětí / kontinuity na DI/DO):**
-       - *Postup:* `...` *(podle typu – měření napětí na aktivovaném vstupu/výstupu nebo kontinuity/impedance při vypnutém napájení, hroty na příslušných svorkách I/O a referenční GND)*
+       - *Postup:* `Pro aktivní digitální vstupy (DI) a výstupy (DO) pod napětím nastavte multimetr na V DC (černý hrot na referenční GND / 0 V, červený hrot na signálovou svorku DI/DO) a porovnejte naměřenou úroveň (např. cca 24 V DC pro log. 1 vs. blízko 0 V pro log. 0) se stavem LED na modulu a v programu. Pro pasivní ověření vedení/kontaktů při vypnutém napájení nastavte kontinuitu/odpor mezi svorkami a ověřte celistvost vodiče.
+Verification: Naměřené napětí na svorce DI/DO souhlasí se skutečným stavem snímače/akčního členu a odpovídá indikaci v programu.` *(podle typu – měření napětí na aktivovaném vstupu/výstupu nebo kontinuity/impedance při vypnutém napájení, hroty na příslušných svorkách I/O a referenční GND)*
     - **E. Měření napětí 230 V AC pomocí DC rozsahu (!!! Tento úkol provádějte pouze s vyučujícím !!!):**
-	   - *Postup:* `...` *(zařízení pod napětím, multimetr nastaven na rozsah **1000 V DC**, hroty bezpečně připojeny na fázový a nulový vodič / L–N. Multimetr měří střední hodnotu, proto ukáže přibližně **0 V**.)*
-	   - *Jaké riziko z toho vyplývá při následné práci na zařízení:* `...`
+	   - *Postup:* `Při nastavení multimetru na 1000 V DC a připojení hrotů na vodiče s napětím 230 V AC (fáze L a nulový vodič N) přístroj vyhodnocuje stejnosměrnou (střední) hodnotu harmonického střídavého průběhu, která je teoreticky nulová (naměří se přibližně 0 V). Riziko při následné práci: Servisní technik, který by uvěřil údaji „0 V“, může chybně usoudit, že obvod je bez napětí, a při dalším zásahu utrpět úraz elektrickým proudem.
+Verification: Vždy ověřte, že měříte správnou veličinou (V AC pro střídavé napětí) a že zkušební úlohy s 230 V AC probíhají výhradně pod dohledem vyučujícího.` *(zařízení pod napětím, multimetr nastaven na rozsah **1000 V DC**, hroty bezpečně připojeny na fázový a nulový vodič / L–N. Multimetr měří střední hodnotu, proto ukáže přibližně **0 V**.)*
+	   - *Jaké riziko z toho vyplývá při následné práci na zařízení:* `Hlavní riziko spočívá v klamavém pocitu bezpečí / mylném závěru, že obvod je bez napětí. Protože multimetr na DC rozsahu měří střední hodnotu a u střídavého napětí 230 V AC ukáže přibližně 0 V, technik může nesprávně usoudit, že svorky či vodiče nejsou pod napětím, dotknout se živých částí a utrpět úraz elektrickým proudem (případně způsobit zkrat nebo poškození zařízení). Navíc u některých levných nebo chybně přepnutých/přetížených přístrojů hrozí i poškození samotného multimetru či izolace.`
 
 3. **Diagnostika v programovacím prostředí Teco Mosaic:**
    - K jakému diagnostickému účelu slouží níže uvedené nástroje prostředí Mosaic a jaká jsou jejich bezpečnostní rizika:
      - **Nástroj Watch / Sledování proměnných (Inspektor):**
-       - *Účel:* `...`
+       - *Účel:* ` Umožňuje v reálném čase (online) sledovat aktuální hodnoty systémových i uživatelských proměnných, stavů vstupů/výstupů a vnitřních stavů programu bez nutnosti upravovat samotný kód.`
      - **Funkce Force (Vnucení hodnoty vstupu / výstupu):**
-       - *Co přesně funkce provede:* `...`
-       - :warning: **Provozní a bezpečnostní riziko funkce Force:** Proč je použití funkce Force během ostrého provozu s přítomností lidské obsluhy zakázáno? `...`
+       - *Co přesně funkce provede:* `Natvrdo uzamkne (vynutí) hodnotu vybrané proměnné / I/O v procesním obrazu PLC na nastavenou úroveň (např. log. 0 nebo 1), takže se tato hodnota nepřepisuje běžným vyhodnocováním programu ani fyzickým stavem vstupu.`
+       - :warning: **Provozní a bezpečnostní riziko funkce Force:** Proč je použití funkce Force během ostrého provozu s přítomností lidské obsluhy zakázáno? ` Při ostrém provozu s přítomností obsluhy může vynucení výstupu (např. spuštění čerpadla, ventilu nebo pohonu) nebo „oklamání“ bezpečnostního/stavového vstupu vést k neočekávanému pohybu strojních částí, přetlaku, rozlití média nebo ohrožení zdraví osob. Po ukončení testu navíc zůstávají forcnuté proměnné aktivní, dokud se výslovně nezruší.`
      - **Systémový diagnostický log (Chybový protokol PLC v Mosaicu):**
-       - *Jaké informace v něm technik vyčte:* `...` *(např. restart CPU, výpadek sběrnice TCL2, chyba dělení nulou)*
+       - *Jaké informace v něm technik vyčte:* ` Zachycuje časové záznamy systémových a aplikačních událostí a chyb, například restart CPU, výpadky komunikace na sběrnicích (včetně TCL2/CIB), chyby konfigurace/hardware nebo běhové chyby programu (např. dělení nulou).` *(např. restart CPU, výpadek sběrnice TCL2, chyba dělení nulou)*
 
 > **Kritéria hodnocení úlohy 4 (bodování na známky):**
 > - :bangbang: **Odborná správnost interpretace stavů a hlášení PLC (30 %):** Bezchybné vysvětlení indikace LED (RUN, HALT, ERR) a práce s diagnostickým hlášením v prostředí Mosaic.
@@ -307,7 +312,7 @@ Jste v roli servisního inženýra na lince řízené automatem **Tecomat Foxtro
 Co se stane v řídicím systému Tecomat Foxtrot, pokud na sběrnici TCL2 omylem nastavíte dvěma různým periferním modulům stejnou hardwarovou adresu (např. otočným přepínačem adresy), a jak tuto kolizi indikuje centrální jednotka v diagnostice?
 
 *Vaše odpověď:*
-`...`
+`Stejná adresa dvou modulů na sběrnici TCL2 způsobí adresní kolizi – moduly se navzájem ruší, komunikace s nimi je nespolehlivá nebo nefunkční a centrální jednotka to v Mosaicu (diagnostický log / stav sběrnice) a na chybové indikaci ohlásí jako chybu komunikace sběrnice TCL2. `
 
 ---
 
